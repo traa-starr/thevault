@@ -30,6 +30,10 @@ Pro plan with 5-hour caps, and Fable is costly: spend tokens on the work, not on
    never handle my Google credentials.
 8. **Apple ID:** I sign into the sideload tool myself. Never ask for, store or type the password.
 9. **GitHub Actions:** standard runners only. Larger runners are billed even on public repos.
+10. **Feeds:** Code never reads feeds, only repo files. Chat reads "Feed: TheVault from Alignment" when I say "feed me" and
+   turns fitting items into the next NEXT.md milestone; chat writes "Feed: Alignment from TheVault" (private, same format,
+   number bumped) when a ship line lands or Alignment should know something. Never copy release dates into this repo: they
+   live only in the "mojo: context for Claude" doc. The timeline app is its own project later, not part of the Vault.
 
 ## Interview mode
 Ask what I can answer faster than you can guess: multiple choice, max 4 per batch, with "other". Record answers right away

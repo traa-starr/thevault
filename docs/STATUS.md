@@ -5,13 +5,17 @@
 **Next up:** me: commit, close and reopen the app, then `Review.` in chat.
 **Current task:** NEXT.md "Opus: car autoplay fix, Previous restarts, fresh-eyes, world map goal 4, mockups from the server".
 
+## Feed (standing rule, 2026-12-02)
+- In: Alignment writes "Feed: TheVault from Alignment". On "feed me", chat reads it and turns fitting items into the next NEXT.md milestone. Last applied: none yet.
+- Out: when a ship line lands or something changes Alignment should know, chat writes or updates private "Feed: Alignment from TheVault" (same format, bump the number).
+- Code never reads feeds, only repo files. Release dates live only in the "mojo: context for Claude" doc: never copy them here. The timeline app is its own project later, not part of the Vault.
+
 ## Done
 - Autoplay fix, Previous restarts, fresh-eyes, kit goal 4, mockups at `/mockups/` built 2026-11-20/21 (Opus): `/verify` 35/35, published. Phone walk pending.
 - World map goals 1-3 reviewed 2026-11-20: 4 of 4 pass. Owner found the car / Bluetooth autoplay bug and wants Previous to restart first (both in NEXT).
 - World map goals 1-3 built 2026-11-19 (Opus): song sheet, calm player with eye + Shuffle + Repeat, holds and `...` menus, Home rows, Has tags chip, your lines. `/verify` 35/35.
 - Fable kit built 2026-11-12, reviewed 2026-11-13 (5 of 5). Calm part 1 built 2026-11-12. Render step 2026-11-11/12.
-- Waves 1-4 built and reviewed 2026-11-10/11. Results `PHASE-2-RESULTS.md`.
-- Phase 2 closed 2026-11-10 (wipe check). Phase 1 closed 2026-11-07: 1,395 songs, whole catalogue sorted.
+- Waves 1-4 built and reviewed 2026-11-10/11 (`PHASE-2-RESULTS.md`). Phase 2 closed 2026-11-10; Phase 1 closed 2026-11-07 (1,395 songs sorted).
 
 ## Queue
 1. My phone walk of the autoplay / Previous / kit goal 4 / mockups step + the 4 render checks + the heat listen.
