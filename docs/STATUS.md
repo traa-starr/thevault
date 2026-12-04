@@ -11,6 +11,7 @@
 - Code never reads feeds, only repo files. Release dates live only in the "mojo: context for Claude" doc: never copy them here. The timeline app is its own project later, not part of the Vault.
 
 ## Done
+- Version finder test 2026-12-04 (Alignment feed #13, test step only): ffmpeg's built-in Chromaprint, read-only db copy, `spike/version_finder_*.py`. 233 of 238 family songs fingerprinted; 349 of 357 known pairs found at cut-off 0.70 (269 strong, 80 maybe); 18 false of 26,671 (10 from one odd file, NUN2SAY MASTER-006). Next: Mojo's go for the 48 Favorites. Mojo listened: MASTER-006 is a muted render; leave it out of match suggestions (file and family untouched).
 - Autoplay fix, Previous restarts, fresh-eyes, kit goal 4, mockups at `/mockups/` built 2026-11-20/21 (Opus): `/verify` 35/35, published. Phone walk pending.
 - World map goals 1-3 reviewed 2026-11-20: 4 of 4 pass. Owner found the car / Bluetooth autoplay bug and wants Previous to restart first (both in NEXT).
 - World map goals 1-3 built 2026-11-19 (Opus): song sheet, calm player with eye + Shuffle + Repeat, holds and `...` menus, Home rows, Has tags chip, your lines. `/verify` 35/35.
