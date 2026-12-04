@@ -1,44 +1,40 @@
-# NEXT: Opus: car autoplay fix, Previous restarts, fresh-eyes, world map goal 4, mockups from the server
+# NEXT: Suggested versions in Sort (ROADMAP 4.2, 4.3, 4.5)
 Format: goal
-Written by chat, 2026-11-20.
+Written by chat, 2026-12-04.
 Model: opus
 Clear between goals: yes. After each goal: checkpoint (tick STATUS plan, 2 lines), stop; I type `/clear` then `/next`.
 Effort: high
-Log: Review 4 of 4 pass (owner). Previous restarts after 3 s, goes back within 3 s (owner; 3 s chat-default). Next on Repeat one moves on and Repeat one stays on (chat-default, Apple Music's way). Car / Bluetooth autoplay is a bug; rule in DECISIONS (chat-default). Line card sideways swipe parked (chat) (logged by chat)
-Size: 5 goals, all Code can do before my next phone walk: the bug I hit daily first, then the player fix, the fresh-eyes pass on goals 1-3, kit goal 4, and the mockup server. Each ships on its own.
-Queue after this: my phone walk of this + the 4 render checks + the heat listen. Then 3.7 (my 20 searches).
-Read: DECISIONS last 4 rows; `docs/LESSONS.md`; `docs/overhaul/FABLE-KIT.md` §1 rows for Versions / Settings, §2 goal 4 shots, §4 goal 4 only; files you edit. Nothing else.
+Log: Version finder tested 2026-12-04 (spike): 349 of 357 known pairs, then 18 of 22 Favorites suggestions right (owner grouped them), then the full library gave 66 groups. Cut-offs: strong = sound >= 0.70 and lengths within 10 s; maybe = sound >= 0.80 (owner's check). Titles are a second opinion only, never a suggestion alone; `Project_N` names never matched by title (owner's ask + test result). Suggestions live in a Sort home row that shows only when there are some, using the existing link action (board batch 4, rule 10). Ship by over-the-air update: JS only (owner) (logged by chat)
+Size: 3 goals, the whole feature from laptop to phone. Each ships on its own: the laptop part works without the phone part.
+Queue after this: my phone walk of this + the Nov 21 step's checks + the 4 render checks + the heat listen. Then 3.7 (my 20 searches).
+Read: DECISIONS last 4 rows; `docs/LESSONS.md`; `docs/board/batch-4-versions.md` rules 6-11; `spike/version_finder_test.py`, `version_finder_all.py`, `version_finder_titles.py`; `app/Cards.tsx`, `app/Versions.tsx` (`startLink`), `app/versionStore.ts`; files you edit. Nothing else.
 
 ## Goal
-1. **Car autoplay bug.** Find the cause first (how iOS wakes the app and why it plays: expo-audio lock-screen / now-playing, audio session, remote commands), write it in REPORT, then fix. The rule (DECISIONS): the Vault never starts by itself after being swiped closed or woken in the background, never takes over another app's paused audio (YouTube), and a car or headphone "play" resumes it only if it was the last thing I played and is still in the app switcher.
-2. **Previous restarts first** (lock screen, car and headphones too): over 3 s in = back to 0:00; within 3 s = the song before. Next on Repeat one moves to the next song and Repeat one stays on.
-3. **Fresh-eyes on the goals 1-3 diff** (`git diff 62626f4 5d4a9dd -- app`), then fix what it catches. Also: search rows use `lineFor` like Library rows (REPORT "Not done").
-4. **FABLE-KIT goal 4:** Versions list and picker as pages inside the sheet; Settings Laptop status row (O.6).
-5. **Mockups served by the Vault server:** `spike/mockups` opens on the phone from the address it already knows, no typed `http.server`. Add the phone address to `COMMANDS.md`.
+1. **Laptop finds suggestions.** Move the spike finder into the server as a laptop command (and run it after each import of new songs): fingerprints cached in the Vault library, never in the repo; Mine songs only; skips pairs already in one family and pairs I said "Not a version" to. Output: groups of likely versions, each pair marked strong or maybe, with whether the titles agree too.
+2. **"Not a version" is remembered.** A no goes through the phone outbox to the journal (the permanent record) like every other change, so it survives a rebuild and the pair never comes back. "Same song" uses the existing link action, so it lands in `song_family` exactly as a hand link does, Undo included.
+3. **Sort row "Suggested versions · N".** Shown only when N > 0. One card per group: each song with title, date, length and its own play button (one sound at a time, the shared player), strong or maybe shown in words. Buttons: **Same song** (links them; picks the newest as Main unless a hand-picked Main exists) and **Not a version**. A group of 3+ can be split: untick a song before Same song. Next card comes up at once.
 
 ## The bar
-- List how each goal could break (LESSONS included) and turn each into a test before building. Goal 1: a test or logged check that a play command with no play from me since launch is ignored; if it can only be proved on the phone, say exactly what in REPORT.
-- Goal 2: add the restart / back / Repeat-one-Next checks to `app/playOrder.test.mjs` first, see them fail, then build.
-- Controls: instant press, 44 pt, no swallowed tap, nothing shifts. Shots only of changed screens (goal 4: kit §2's list), checked by a subagent.
-- Fresh-eyes: the `fresh-eyes` agent (Sonnet), given only this NEXT, LESSONS, the diff and the shots; catches written down before any fix.
-- Change files with the Edit tool; helper scripts go in a file. Run only the tests for files you touched; `/verify` once at the end.
-- Two failed fixes on a goal: write it up, move on. If goal 1 needs a full rebuild (native change), say so in REPORT; don't do it without asking.
-- Short `/wrap`; REPORT under 40 lines with "Odd in how we work:".
+- Board first if the `BOARD.md` "When it meets" test says yes (new Sort row + card).
+- List how it could break (LESSONS included) and turn each into a test before building: a no never returns after a re-run, a family made by hand isn't suggested again, a song marked Not mine drops out, the muted render (NUN2SAY MASTER-006) stays out because it is Not mine.
+- JS only: no new native module, so it ships by over-the-air update. If something needs a full rebuild, stop and say so in REPORT.
+- Controls: instant press, 44 pt, no swallowed tap, nothing shifts. Shots of the new row and card only, checked by a subagent. One fresh-eyes review (the `fresh-eyes` agent, Sonnet) on the diff; catches written down before any fix.
+- Change files with the Edit tool; helper scripts go in a file. Run only the tests for files you touched; `/verify` once at the end. Publish the update and restart the server yourself in `/wrap`.
+- Never write lyrics, song lists, Tailscale names or IPs into the repo. Music folders stay read-only: the finder reads the library's own audio copies.
+- Two failed fixes on a goal: write it up, move on. Short `/wrap`; REPORT under 40 lines with "Odd in how we work:".
 
 ## Done when
 Code proves:
-- Goal 1: cause written in REPORT; the cold-start / no-takeover test passes.
-- `playOrder.test.mjs` restart, back-within-3 s and Repeat-one-Next checks pass; `/verify` all PASS.
-- Fresh-eyes catches listed in REPORT with fixed / left (why).
-- Goal 4 shots taken and checked; the server answers the mockup address with 200 (curl from the laptop); publish goes out.
+- Goal 1: the laptop command runs on the real library in under 5 minutes and prints group, strong and maybe counts; a test on made-up fingerprints shows the cut-offs and the family / Not mine / "Not a version" skips.
+- Goal 2: a test shows a "Not a version" written to the journal, rebuilt into the database, and skipped by the next run.
+- Goal 3: shots of the Sort row and a 2-song and 3-song card; `/verify` all PASS; update published.
 I prove:
-1. Car: swipe the Vault closed, play a YouTube video and pause it, connect to the car or Bluetooth: the Vault stays silent and YouTube is still the one waiting. Then play a Vault song, pause, reconnect: it resumes.
-2. Player: Previous 10 s into a song restarts it; Previous twice fast goes back a song. On Repeat one, Next plays the next song and Repeat one is still lit.
-3. Versions open as pages inside the song sheet; Settings shows a Laptop status row.
-4. The mockup page opens on the phone from the address in COMMANDS.md with the laptop server running, no command typed.
+- Sort shows "Suggested versions · N". I open it, play two songs on a card, tap Same song, and they show as versions in Library.
+- On another card I tap Not a version; after the next laptop run that group doesn't come back.
+- On a 3-song card I untick one and tap Same song: only two get linked.
+- With the laptop off, the row still opens and my taps go through when it's back on.
 
 ## Limits
-- Goals in order; if the window runs short, goal 1 alone must ship.
-- No new mockups or redesigns; no line card swipe (parked).
-- Never write inside iCloud Drive, FL Studio Projects or `Vault Renders`. Repo is public: fake names in tests and shots; no Tailscale names or IPs in COMMANDS.md (write "the Vault address").
-- Never delete the eye's flag file; the journal and outbox carry every change.
+- Suggestions only: nothing grouped without my tap. No auto-merge, no fingerprints on the phone.
+- Out of scope: merge and split of existing families (4.6), the group view (4.7), BandLab.
+- If it runs long, goal 3's split (untick) waits; goals 1-2 and the plain 2-button card ship first.

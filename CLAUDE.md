@@ -5,6 +5,8 @@ Product: `docs/VISION.md`. Choices: `docs/DECISIONS.md` (Phase 0-1 rows: `docs/d
 Build order: `docs/ROADMAP.md`. Where things live: `docs/MAP.md`. The one current task: `docs/NEXT.md`. Last session's results: `docs/REPORT.md`.
 How we work: `docs/WORKFLOW.md`. Chat manages, Code builds, and I carry one line. Commands: `/next`, `/wrap`, `/review`, `/where`.
 
+**Where we left off (2026-12-04):** version finder tested in `spike/` (66 suggested groups); NEXT = "Suggested versions" Sort row, shipped by over-the-air update. Nov 21 step's phone walk still pending.
+
 App code goes in `app/` (phone) and `server/` (laptop), following `docs/ROADMAP.md`. Throwaway code goes in `spike/`.
 
 ## Who I am

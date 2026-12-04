@@ -75,7 +75,7 @@ songs being known. Sources and BandLab complete the library. Finishing songs onl
 ## Phase 4: Groups (Checkpoint 4). "Versions live together"
 - [ ] 4.1 "Add to group / New group" button on player and card *(manual linking moved to 1.23)*
 - [ ] 4.2 Name proposals, with the two D3 bugs fixed: FL's `-001` numbering; generic names like `Project_N` never grouped by name alone
-- [ ] 4.3 Audio fingerprint proposals: 0.8+ high confidence, 0.65-0.8 "maybe"
+- [ ] 4.3 Audio fingerprint proposals: strong = 0.70+ and lengths within 10 s; maybe = 0.80+ with lengths further apart (tested 2026-12-04, DECISIONS)
 - [ ] 4.4 Auto-name from the title; strip a trailing number only when other files share the base
 - [ ] 4.5 One-tap confirm; corrections are remembered
 - [ ] 4.6 Merge and split groups
